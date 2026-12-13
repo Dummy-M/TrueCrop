@@ -1,0 +1,9 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Client.ViewModels"
+             x:Class="Client.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+
+    <TextBlock Text="Settings" HorizontalAlignment="Center" VerticalAlignment="Center" />
+
+</UserControl>

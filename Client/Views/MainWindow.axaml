@@ -9,14 +9,18 @@
         Icon="/Assets/avalonia-logo.ico"
         Title="Client">
 
-    <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainViewModel />
-    </Design.DataContext>
-
-    <TextBox Text="{Binding Greeting}"
-             HorizontalAlignment="Center"
-             VerticalAlignment="Center" />
+    <DockPanel>
+        <Panel DockPanel.Dock="Top" Margin="8">
+            <Button Content="←" HorizontalAlignment="Left"
+                    Command="{Binding BackCommand}"
+                    IsVisible="{Binding IsSettingsOpen}"
+                    ToolTip.Tip="Back" AutomationProperties.Name="Back" />
+            <Button Content="⚙" HorizontalAlignment="Right"
+                    Command="{Binding OpenSettingsCommand}"
+                    IsVisible="{Binding !IsSettingsOpen}"
+                    ToolTip.Tip="Settings" AutomationProperties.Name="Settings" />
+        </Panel>
+        <ContentControl Content="{Binding CurrentView}" />
+    </DockPanel>
 
 </Window>
