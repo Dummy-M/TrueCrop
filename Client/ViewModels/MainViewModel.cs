@@ -18,7 +18,8 @@ public partial class MainViewModel : ViewModelBase
     {
         _editor = editor;
         _settings = settings;
-        CurrentView = editor;
+        // Open on Settings when settings.json is broken, so the user sees the reset prompt right away.
+        CurrentView = settings.IsBroken ? settings : editor;
     }
 
     [RelayCommand]

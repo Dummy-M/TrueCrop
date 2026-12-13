@@ -4,6 +4,30 @@
              x:Class="Client.Views.SettingsView"
              x:DataType="vm:SettingsViewModel">
 
-    <TextBlock Text="Settings" HorizontalAlignment="Center" VerticalAlignment="Center" />
+    <StackPanel Margin="24" Spacing="12" MaxWidth="500" HorizontalAlignment="Left">
+        <TextBlock Text="Settings" FontSize="24" FontWeight="SemiBold" />
+
+        <Border IsVisible="{Binding IsBroken}"
+                Background="#33FF0000" BorderBrush="Red" BorderThickness="1"
+                CornerRadius="4" Padding="12">
+            <TextBlock TextWrapping="Wrap"
+                       Text="settings.json could not be read. TrueCrop is using the default settings and will not change the file. Press Reset to default to fix it." />
+        </Border>
+
+        <StackPanel Spacing="4">
+            <TextBlock Text="Download folder" FontWeight="SemiBold" />
+            <TextBlock Text="{Binding DownloadFolderText}" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <CheckBox Content="Download separately"
+                  IsChecked="{Binding DownloadSeparately}"
+                  IsEnabled="{Binding !MakeZip}" />
+        <CheckBox Content="Keep metadata (EXIF, GPS, camera info)"
+                  IsChecked="{Binding KeepMetadata}" />
+        <CheckBox Content="Make zip"
+                  IsChecked="{Binding MakeZip}" />
+
+        <Button Content="Reset to default" Command="{Binding ResetCommand}" />
+    </StackPanel>
 
 </UserControl>
