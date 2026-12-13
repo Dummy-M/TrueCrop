@@ -38,18 +38,27 @@ public class SettingsService : ISettingsService
         }
     }
 
-    public void Save()
+    public bool Save()
     {
         // Never overwrite a broken settings.json; the user has to choose Reset first.
-        if (IsBroken) return;
+        // Not a failure: the broken-file message already tells the user nothing is written.
+        if (IsBroken) return true;
 
-        File.WriteAllText(FilePath, JsonSerializer.Serialize(Current, Options));
+        try
+        {
+            File.WriteAllText(FilePath, JsonSerializer.Serialize(Current, Options));
+            return true;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return false;
+        }
     }
 
-    public void Reset()
+    public bool Reset()
     {
         Current = new();
         IsBroken = false;
-        Save();
+        return Save();
     }
 }

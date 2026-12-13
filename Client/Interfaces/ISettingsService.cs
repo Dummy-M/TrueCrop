@@ -7,6 +7,6 @@ public interface ISettingsService
     AppSettings Current { get; }
     bool IsBroken { get; }
     void Load();
-    void Save();
-    void Reset();
+    bool Save();
+    bool Reset();
 }

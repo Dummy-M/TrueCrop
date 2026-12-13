@@ -27,6 +27,9 @@
         <CheckBox Content="Make zip"
                   IsChecked="{Binding MakeZip}" />
 
+        <TextBlock IsVisible="{Binding SaveFailed}" Foreground="Red" TextWrapping="Wrap"
+                   Text="Could not save settings.json. Make sure the TrueCrop folder is not read-only, then change a setting again." />
+
         <Button Content="Reset to default" Command="{Binding ResetCommand}" />
     </StackPanel>
 

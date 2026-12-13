@@ -23,6 +23,9 @@ public partial class SettingsViewModel : ViewModelBase
     [ObservableProperty]
     public partial bool IsBroken { get; set; }
 
+    [ObservableProperty]
+    public partial bool SaveFailed { get; set; }
+
     public SettingsViewModel(ISettingsService settings)
     {
         _settings = settings;
@@ -32,7 +35,7 @@ public partial class SettingsViewModel : ViewModelBase
     [RelayCommand]
     private void Reset()
     {
-        _settings.Reset();
+        SaveFailed = !_settings.Reset();
         ShowCurrentSettings();
     }
 
@@ -46,16 +49,18 @@ public partial class SettingsViewModel : ViewModelBase
         IsBroken = _settings.IsBroken;
     }
 
+    private void Save() => SaveFailed = !_settings.Save();
+
     partial void OnDownloadSeparatelyChanged(bool value)
     {
         _settings.Current.DownloadSeparately = value;
-        _settings.Save();
+        Save();
     }
 
     partial void OnKeepMetadataChanged(bool value)
     {
         _settings.Current.KeepMetadata = value;
-        _settings.Save();
+        Save();
     }
 
     partial void OnMakeZipChanged(bool value)
@@ -64,6 +69,6 @@ public partial class SettingsViewModel : ViewModelBase
         if (value) DownloadSeparately = false;
 
         _settings.Current.MakeZip = value;
-        _settings.Save();
+        Save();
     }
 }
